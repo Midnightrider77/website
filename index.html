@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тренажер печати для программистов</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Тренажер скорости печати</h1>
+            <p>Проверь свою скорость набора кода!</p>
+        </header>
+
+        <div class="settings">
+            <div class="language-select">
+                <label>Выберите язык:</label>
+                <select id="languageSelect">
+                    <option value="python">Python</option>
+                    <option value="csharp">C#</option>
+                    <option value="java">Java</option>
+                </select>
+            </div>
+            
+            <div class="time-select">
+                <label>Время (секунды):</label>
+                <select id="timeSelect">
+                    <option value="30">30</option>
+                    <option value="60" selected>60</option>
+                    <option value="120">120</option>
+                </select>
+            </div>
+
+            <button id="startBtn" class="btn btn-primary">Старт</button>
+        </div>
+
+        <div class="game-area hidden">
+            <div class="stats">
+                <div class="stat">
+                    <span class="label">Время:</span>
+                    <span id="timer">60</span>с
+                </div>
+                <div class="stat">
+                    <span class="label">Слов:</span>
+                    <span id="wordsCount">0</span>
+                </div>
+                <div class="stat">
+                    <span class="label">Скорость:</span>
+                    <span id="speed">0</span> зн/мин
+                </div>
+                <div class="stat">
+                    <span class="label">Точность:</span>
+                    <span id="accuracy">100</span>%
+                </div>
+            </div>
+
+            <div class="word-display">
+                <span id="currentWord"></span>
+            </div>
+
+            <div class="input-area">
+                <input type="text" id="wordInput" placeholder="Начинайте печатать..." autocomplete="off">
+                <div class="input-status" id="inputStatus"></div>
+            </div>
+
+            <div class="upcoming-words">
+                <h3>Следующие слова:</h3>
+                <div id="nextWords"></div>
+            </div>
+        </div>
+
+        <div class="results hidden">
+            <h2>Результаты</h2>
+            <div class="result-stats">
+                <div class="result-stat">
+                    <h3>Скорость</h3>
+                    <span id="resultSpeed">0</span> зн/мин
+                </div>
+                <div class="result-stat">
+                    <h3>Точность</h3>
+                    <span id="resultAccuracy">0</span>%
+                </div>
+                <div class="result-stat">
+                    <h3>Слов</h3>
+                    <span id="resultWords">0</span>
+                </div>
+            </div>
+            
+            <div class="detailed-stats">
+                <p>Правильно: <span id="correctWords">0</span></p>
+                <p>Неправильно: <span id="incorrectWords">0</span></p>
+                <p>Всего символов: <span id="totalChars">0</span></p>
+            </div>
+
+            <button id="restartBtn" class="btn btn-secondary">Попробовать снова</button>
+        </div>
+    </div>
+
+    <script src="words.json"></script>
+    <script src="script.js"></script>
+</body>
+</html>
