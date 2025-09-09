@@ -74,14 +74,14 @@ class TypingTrainer {
         this.elements.wordInput.value = '';
         this.elements.wordInput.focus();
 
+        // Устанавливаем начальное значение таймера
+        this.elements.timer.textContent = time;
         this.startTimer(time);
     }
 
     startTimer(time) {
         this.startTime = Date.now();
         let remainingTime = time;
-
-        this.elements.timer.textContent = remainingTime;
 
         this.timerInterval = setInterval(() => {
             remainingTime--;
